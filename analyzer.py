@@ -3,4 +3,5 @@ def parse_line(line):
   ip = parts[0] 
   path = parts[6] 
   status = int(parts[8])
+  return ip, path, status
   
