@@ -35,7 +35,10 @@ def find_suspicious(path, patterns):
           break
   return matches
     
-  
+def get_user_agent(line):
+  quote_parts = line.split('"')
+  user_agent = quote_parts[5]
+  return user_agent
   
       
       
