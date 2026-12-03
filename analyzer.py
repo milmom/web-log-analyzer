@@ -40,6 +40,18 @@ def get_user_agent(line):
   user_agent = quote_parts[5]
   return user_agent
   
+def find_scanners(path, scanners):
+  found = []
+  with open(path, 'r') as f:
+    for line.lower() in f:
+      ip, url, status = parse_line(line)
+      user_agent = get_user_agent(line)
+      for scanner in scanners:
+        if scanner in user_agent:
+          found.append((ip, user_agent))
+          break
+  return found
+      
       
       
     
