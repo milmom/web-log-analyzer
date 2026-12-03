@@ -23,7 +23,19 @@ def flag_ips(counts, threshold):
     if counts[ip] >= threshold:
       flagged.append(ip)
   return flagged
-        
+
+def find_suspicious(path, patterns):
+  matches = []
+  with open(path, 'r') as f:
+    for line in f:
+      ip, url, status = parse_line(line)
+      if pattern in url:
+        matches.append((ip, url))
+        break
+  return matches
+    
+  
+  
       
       
     
