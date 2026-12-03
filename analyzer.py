@@ -6,16 +6,16 @@ def parse_line(line):
   return ip, path, status
 
 def count_404s(path):
-  flagged = {}
+  counts = {}
   with open(path, 'r') as f:
     for line in f:
-      ip, path, status = parse_line(line)
+      ip, url, status = parse_line(line)
       if status == 404:
         if ip in flagged:
           flagged[ip] += 1
         else:
           flagged[ip] = 1
-  return flagged
+  return counts
         
         
         
