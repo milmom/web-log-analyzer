@@ -1,4 +1,4 @@
-from analyzer import parse_line, count_404s, flag_ips, find_suspicious
+from analyzer import parse_line, count_404s, flag_ips, find_suspicious, get_user_agent
 
 def test_parse_line():
   assert parse_line('198.51.100.7 - - [02/Dec/2026:09:14:02 -0600] "GET / HTTP/1.1" 200 5120 "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"') == ('198.51.100.7', '/', 200)
@@ -11,3 +11,6 @@ def test_flag_ips():
 
 def test_find_suspicious():
   assert find_suspicious('sample_access.log', ['/wp-admin', '/.env', '../']) == [('192.0.2.44', '/wp-admin/'), ('192.0.2.44', '/.env'), ('192.0.2.44', '/../../etc/passwd')] 
+
+def test_get_user_agent():
+  assert get_user_agent('198.51.100.7 - - [02/Dec/2026:09:14:02 -0600] "GET / HTTP/1.1" 200 5120 "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"') == 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)'
