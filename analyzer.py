@@ -43,7 +43,7 @@ def get_user_agent(line):
 def find_scanners(path, scanners):
   found = []
   with open(path, 'r') as f:
-    for line.lower() in f:
+    for line in line.lower() in f:
       ip, url, status = parse_line(line)
       user_agent = get_user_agent(line)
       for scanner in scanners:
