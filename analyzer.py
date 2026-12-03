@@ -11,7 +11,7 @@ def count_404s(path):
     for line in f:
       ip, url, status = parse_line(line)
       if status == 404:
-        if ip in flagged:
+        if ip in counts:
           flagged[ip] += 1
         else:
           flagged[ip] = 1
@@ -21,7 +21,7 @@ def flag_ips(counts, threshold):
   flagged = []
   for ip in counts:
     if counts[ip] >= threshold:
-      flagged.append(i)
+      flagged.append(ip)
   return flagged
         
       
