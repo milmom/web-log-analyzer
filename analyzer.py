@@ -17,12 +17,12 @@ def count_404s(path):
           flagged[ip] = 1
   return counts
         
-  def flag_ips(counts, threshold):
-    flagged = []
-    for ip in counts:
-      if counts[ip] >= threshold:
-        flagged.append(i)
-    return flagged
+def flag_ips(counts, threshold):
+  flagged = []
+  for ip in counts:
+    if counts[ip] >= threshold:
+      flagged.append(i)
+  return flagged
         
       
       
