@@ -29,8 +29,9 @@ def find_suspicious(path, patterns):
   with open(path, 'r') as f:
     for line in f:
       ip, url, status = parse_line(line)
-      if patterns in url:
-        matches.append((ip, url))
+      for i in patterns:
+        if i in url:
+          matches.append((ip, url))
           break
   return matches
     
