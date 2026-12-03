@@ -10,4 +10,4 @@ def test_flag_ips():
   assert flag_ips({'1.1.1.1': 3, '2.2.2.2': 2, '3.3.3.3': 3}, 3) == ['1.1.1.1', '3.3.3.3']
 
 def test_find_suspicious():
-  assert find_suspicious('sample_access.log', ['/wp-admin/', '/.env', '/../../etc/passwd']) == [('192.0.2.44', '/wp-admin/'), ('192.0.2.44', '/.env'), ('192.0.2.44', '/../../etc/passwd')] 
+  assert find_suspicious('sample_access.log', ['/wp-admin', '/.env', '../']) == [('192.0.2.44', '/wp-admin/'), ('192.0.2.44', '/.env'), ('192.0.2.44', '/../../etc/passwd')] 
