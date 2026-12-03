@@ -5,3 +5,6 @@ def test_parse_line():
 
 def test_count_404s():
   assert count_404s('sample_access.log') == {'203.0.113.50': 6, '192.0.2.44': 2, '198.51.100.7': 1}
+
+def test_flag_ips():
+  assert flag_ips({'1.1.1.1': 3, '2.2.2.2': 2, '3.3.3.3': 3}, 3) == ['1.1.1.1', '3.3.3.3']
