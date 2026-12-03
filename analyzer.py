@@ -44,12 +44,10 @@ def find_scanners(path, scanners):
   found = []
   with open(path, 'r') as f:
     for line in f:
-      lower = line.lower()
-      for line in lower:
         ip, url, status = parse_line(line)
         user_agent = get_user_agent(line)
         for scanner in scanners:
-          if scanner in user_agent:
+          if scanner in user_agent.lower():
             found.append((ip, user_agent))
             break
   return found
