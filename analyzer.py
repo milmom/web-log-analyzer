@@ -62,14 +62,14 @@ if __name__ == "__main__":
   if len(sys.argv) < 3:
     print('Usage: python3 analyzer.py <log file> <threshold>')
   
-  elif:
+  elif
     try
       catch = int(sys.argv[2])
     
     except ValueError:
       print('Error:', sys.argv[2], 'is not a number. | Usage: python3 analyzer.py <log file> <threshold>')
 
-  elif:
+  elif
     try:
       with open(sys.argv[1], 'r') as f:
     except FileNotFoundError:
