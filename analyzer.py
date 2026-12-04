@@ -52,7 +52,32 @@ def find_scanners(path, scanners):
             break
   return found
       
-      
+if __name__ == "__main__":
+
+  patterns = ['/.env', '/wp-admin', '../']
+  scanners = ['sqlmap', 'nikto']
+  if len(sys.argv) < 3:
+    print('Usage: python3 analyzer.py <log file> <threshold>')
+  else:
+    path = sys.argv[1]
+    threshold = int(sys.argv[2])
+    counted_404s = count_404s(path)
+    flagged = flag_ips(counted_404s)
+    suspicious = find_suspicious(path, patterns)
+    scanners = find_scanners(path, scanners)
+    for flag in flagged:
+      print('404 FLOODS (', sys.argv[2], '+): \n', flagged)
+    for sus in suspicious:
+      print('SUSPICIOUS PATHS: \n', sus)
+    for scanner in scanners:
+      print('SCANNERS: \n', scanner)
+
+
+    
+
+  
+
+
       
     
   
