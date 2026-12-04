@@ -1,3 +1,6 @@
+import sys
+
+
 def parse_line(line):
   parts = line.split()
   ip = parts[0] 
