@@ -75,11 +75,11 @@ if __name__ == "__main__":
       
     print('SUSPICIOUS PATHS: \n') 
     for ip, url in suspicious:
-      print(sus)
+      print(ip, url)
 
     print('SCANNERS: \n')
     for ip, user_agent in found:
-      print(scanner)
+      print(ip, user_agent)
 
 
     
