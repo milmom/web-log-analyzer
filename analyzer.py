@@ -65,7 +65,7 @@ if __name__ == "__main__":
     path = sys.argv[1]
     threshold = int(sys.argv[2])
     counted_404s = count_404s(path)
-    flagged = flag_ips(counted_404s)
+    flagged = flag_ips(counted_404s, threshold)
     suspicious = find_suspicious(path, patterns)
     scanners = find_scanners(path, scanners)
     for flag in flagged:
