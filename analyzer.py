@@ -67,13 +67,19 @@ if __name__ == "__main__":
     counted_404s = count_404s(path)
     flagged = flag_ips(counted_404s, threshold)
     suspicious = find_suspicious(path, patterns)
-    scanners = find_scanners(path, scanners)
+    found = find_scanners(path, scanners)
+    
+    print('404 FLOODS (', sys.argv[2], '+): \n')
     for flag in flagged:
-      print('404 FLOODS (', sys.argv[2], '+): \n', flagged)
-    for sus in suspicious:
-      print('SUSPICIOUS PATHS: \n', sus)
-    for scanner in scanners:
-      print('SCANNERS: \n', scanner)
+      print(flag)
+      
+    print('SUSPICIOUS PATHS: \n') 
+    for ip, url in suspicious:
+      print(sus)
+
+    print('SCANNERS: \n')
+    for ip, user_agent in found:
+      print(scanner)
 
 
     
