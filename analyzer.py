@@ -61,6 +61,21 @@ if __name__ == "__main__":
   scanners = ['sqlmap', 'nikto']
   if len(sys.argv) < 3:
     print('Usage: python3 analyzer.py <log file> <threshold>')
+  
+  elif:
+    try
+      catch = int(sys.argv[2])
+    
+    except ValueError:
+      print('Error:', sys.argv[2], 'is not a number. | Usage: python3 analyzer.py <log file> <threshold>')
+
+  elif:
+    try:
+      with open(sys.argv[1], 'r') as f:
+    except FileNotFoundError:
+      print('ERROR: File not found')
+          
+  
   else:
     path = sys.argv[1]
     threshold = int(sys.argv[2])
