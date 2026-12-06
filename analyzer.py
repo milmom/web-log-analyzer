@@ -1,4 +1,5 @@
 import sys
+import os
 
 
 def parse_line(line):
@@ -64,16 +65,16 @@ if __name__ == "__main__":
   
   elif
     try
-      catch = int(sys.argv[2])
+      catch = sys.argv[2].isdigit()
     
     except ValueError:
       print('Error:', sys.argv[2], 'is not a number. | Usage: python3 analyzer.py <log file> <threshold>')
 
   elif
     try:
-      with open(sys.argv[1], 'r') as f:
+      os.path.isfile(sys.argv[1])
     except FileNotFoundError:
-      print('ERROR: File not found')
+      print('ERROR: File does not exist')
           
   
   else:
