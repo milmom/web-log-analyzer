@@ -63,18 +63,12 @@ if __name__ == "__main__":
   if len(sys.argv) < 3:
     print('Usage: python3 analyzer.py <log file> <threshold>')
   
-  elif
-    try
-      catch = sys.argv[2].isdigit()
-    
-    except ValueError:
-      print('Error:', sys.argv[2], 'is not a number. | Usage: python3 analyzer.py <log file> <threshold>')
+  elif not sys.argv[2].isdigit()
+    print("The threshold must be a number")
 
-  elif
-    try:
-      os.path.isfile(sys.argv[1])
-    except FileNotFoundError:
-      print('ERROR: File does not exist')
+  elif not os.path.isfile(sys.argv[1])
+      print("The file doesn't exist")
+    
           
   
   else:
