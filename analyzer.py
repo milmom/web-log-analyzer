@@ -95,7 +95,7 @@ if __name__ == "__main__":
 
   patterns = ['/.env', '/wp-admin', '../']
   scanners = ['sqlmap', 'nikto']
-  if len(sys.argv) < 4:
+  if len(sys.argv) < 5:
     print('Usage: python3 analyzer.py <log file> <threshold> <burst limit> <window>')
   
   elif not sys.argv[2].isdigit():
