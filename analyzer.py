@@ -76,14 +76,14 @@ def find_404_bursts(path, limit, window):
         else:
           ip_404_count[ip] = [timestamp]
 
-        for ip in ip_404_count:
-          times_404 = ip_404_count[ip]
-          for i in range(len(times_404) - limit + 1):
-            first = times_404[i]
-            last = times_404[i + limit - 1]
-            if (last - first).total_seconds() <= window:
-                flagged_ips.append(ip)
-                break
+    for ip in ip_404_count:
+      times_404 = ip_404_count[ip]
+      for i in range(len(times_404) - limit + 1):
+        first = times_404[i]
+        last = times_404[i + limit - 1]
+        if (last - first).total_seconds() <= window:
+            flagged_ips.append(ip)
+            break
 
   return flagged_ips
           
