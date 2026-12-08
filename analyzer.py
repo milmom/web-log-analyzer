@@ -95,11 +95,17 @@ if __name__ == "__main__":
 
   patterns = ['/.env', '/wp-admin', '../']
   scanners = ['sqlmap', 'nikto']
-  if len(sys.argv) < 3:
-    print('Usage: python3 analyzer.py <log file> <threshold>')
+  if len(sys.argv) < 4:
+    print('Usage: python3 analyzer.py <log file> <threshold> <burst limit> <window>')
   
   elif not sys.argv[2].isdigit():
     print("The threshold must be a number")
+
+  elif not sys.argv[3].isdigit():
+    print("The burst limit must be a number")
+
+  elif not sys.argv[4].isdigit():
+    print("The window must be a number")
 
   elif not os.path.isfile(sys.argv[1]):
       print("The file doesn't exist")
@@ -109,10 +115,13 @@ if __name__ == "__main__":
   else:
     path = sys.argv[1]
     threshold = int(sys.argv[2])
+    burst_limit = int(sys.argv[3])
+    window_arg = int(sys.argv[4])
     counted_404s = count_404s(path)
     flagged = flag_ips(counted_404s, threshold)
     suspicious = find_suspicious(path, patterns)
     found = find_scanners(path, scanners)
+    bursts = find_404_bursts(path, burst_limit, window_arg)
     
     print('404 FLOODS (', sys.argv[2], '+):')
     for flag in flagged:
@@ -125,6 +134,10 @@ if __name__ == "__main__":
     print('SCANNERS:')
     for ip, user_agent in found:
       print(ip, user_agent)
+
+    print('404 BURSTS:')
+    for burst in bursts:
+      print(burst)
 
 
     
