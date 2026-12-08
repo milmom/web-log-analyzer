@@ -20,3 +20,9 @@ def test_find_scanners():
 
 def test_find_404_bursts():
   assert find_404_bursts('sample_access.log', 3, 10) == ['203.0.113.50']
+
+def test_find_404_bursts_exact_limit():
+  assert find_404_bursts('sample_access.log', 6, 5) == ['203.0.113.50']
+
+def test_find_404_bursts_too_tight():
+  assert find_404_bursts('sample_access.log', 6, 4) == []
