@@ -17,3 +17,6 @@ def test_get_user_agent():
 
 def test_find_scanners():
   assert find_scanners('sample_access.log', ['sqlmap', 'nikto']) == [('198.51.100.23', 'sqlmap/1.7.2#stable (https://sqlmap.org)'), ('198.51.100.23', 'sqlmap/1.7.2#stable (https://sqlmap.org)'), ('203.0.113.99', 'Mozilla/5.00 (Nikto/2.5.0) (Evasions:None) (Test:000001)')]
+
+def test_find_404_bursts():
+  assert find_404_bursts('sample_access.log', 3, 10) == ['203.0.113.50']
