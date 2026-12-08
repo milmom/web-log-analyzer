@@ -62,6 +62,33 @@ def get_time(line):
   timestamp = parts[3]
   t = datetime.strptime(timestamp[1:], "%d/%b/%Y:%H:%M:%S")
   return t
+
+def find_404_bursts(path, limit, window):
+  flagged_ips = []
+  ip_404_count = {}
+  with open(path, 'r') as f:
+    for line in f:
+      timestamp = get_time(line)
+      ip, url, status = parse_line(line)
+      if status == 404:
+        if ip in ip_404_count:
+          ip_404_count[ip].append(timestamp)
+        else:
+          ip_404_count[ip] = [timestamp]
+
+        for ip in ip_404_count:
+          times_404 = ip_404_count[ip]
+          for i in range(len(times_404) - limit + 1):
+            first = times_404[i]
+            last = times_404[i + limit - 1]
+            if (last - first).total_seconds() <= window:
+                flagged_ips.append(ip)
+                break
+
+  return flagged_ips
+          
+        
+    
   
       
 if __name__ == "__main__":
