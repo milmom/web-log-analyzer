@@ -1,5 +1,6 @@
 import sys
 import os
+import datetime
 
 
 def parse_line(line):
@@ -55,6 +56,13 @@ def find_scanners(path, scanners):
             found.append((ip, user_agent))
             break
   return found
+
+def get_time(time):
+  parts = line.split()
+  timestamp = parts[3]
+  t = datetime.strptime(timestamp[1:], %d/%b/%Y:%H:%M:%S)
+  return t
+  
       
 if __name__ == "__main__":
 
